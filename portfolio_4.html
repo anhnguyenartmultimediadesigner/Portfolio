@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linh Trần — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EEEDE7;
+    --paper-2: #E4E2D9;
+    --ink: #14140F;
+    --ink-soft: #55534A;
+    --blue: #2F5EFF;
+    --pink: #FF3D8A;
+    --line: #C9C6BC;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--pink); color:var(--paper); }
+
+  a{color:inherit;}
+
+  .frame-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .frame-label::before{
+    content:'';
+    width:6px; height:6px;
+    border:1px solid var(--ink-soft);
+    display:inline-block;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 32px;
+    z-index:100;
+    mix-blend-mode:normal;
+    background:linear-gradient(var(--paper) 70%, transparent);
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:18px;
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--blue);}
+  .nav-links{
+    display:flex; gap:28px;
+    font-family:var(--mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .nav-links a{ text-decoration:none; position:relative; padding-bottom:2px;}
+  .nav-links a:hover{ color:var(--blue); }
+  .coord{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    display:none;
+  }
+  @media(min-width:700px){ .coord{display:block;} }
+
+  section{ position:relative; padding:120px 32px 100px; max-width:1200px; margin:0 auto; }
+
+  /* HERO */
+  #hero{ padding-top:160px; padding-bottom:100px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:48px;
+    align-items:end;
+  }
+  @media(min-width:900px){
+    .hero-grid{ grid-template-columns:1.3fr 0.9fr; }
+  }
+  .hero-label{ margin-bottom:20px; }
+  h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(36px, 6vw, 68px);
+    line-height:1.03;
+    letter-spacing:-0.02em;
+  }
+  .hero-sub{
+    margin-top:24px;
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:44ch;
+  }
+  .hero-cta{
+    display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:14px 22px;
+    border:1px solid var(--ink);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{ background:var(--ink); color:var(--paper); }
+  .btn.primary:hover{ background:var(--blue); border-color:var(--blue); }
+  .btn.ghost:hover{ background:var(--ink); color:var(--paper); }
+
+  /* Hero mock canvas */
+  .canvas-mock{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--paper-2);
+    aspect-ratio:4/3;
+    padding:16px;
+  }
+  .canvas-mock .tick{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--ink-soft);
+  }
+  .canvas-mock .tick.top{ top:-18px; left:50%; transform:translateX(-50%);}
+  .canvas-mock .tick.side{ top:50%; right:-30px; transform:translateY(-50%) rotate(90deg); }
+  .swatch-row{ display:flex; gap:8px; margin-top:14px; }
+  .swatch{ width:34px; height:34px; border:1px solid var(--ink); position:relative; }
+  .swatch::after{
+    content:attr(data-hex);
+    position:absolute; bottom:-20px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:8px; color:var(--ink-soft); white-space:nowrap;
+  }
+  .mock-block{ height:60%; border:1px dashed var(--ink-soft); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--ink-soft); }
+
+  /* WORK */
+  .work-grid{ display:grid; grid-template-columns:1fr; gap:2px; margin-top:40px; background:var(--line); }
+  @media(min-width:800px){ .work-grid{ grid-template-columns:1fr 1fr; } }
+  .project{
+    background:var(--paper);
+    padding:32px;
+    position:relative;
+    cursor:pointer;
+    overflow:hidden;
+  }
+  .project-thumb{
+    aspect-ratio:16/10;
+    position:relative;
+    margin-bottom:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .project-thumb .art{
+    position:absolute; inset:0;
+  }
+  .select-box{
+    position:absolute; inset:8px;
+    border:1px dashed var(--blue);
+    opacity:0;
+    transition:opacity .18s ease;
+    pointer-events:none;
+  }
+  .select-box::before, .select-box::after{
+    content:'';
+    position:absolute;
+    background:var(--pink);
+  }
+  .dim-label{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--blue);
+    background:var(--paper);
+    padding:1px 4px;
+    opacity:0;
+    transition:opacity .18s ease;
+  }
+  .dim-label.w{ top:-9px; left:50%; transform:translateX(-50%); }
+  .dim-label.h{ top:50%; right:-9px; transform:translateY(-50%) rotate(90deg); transform-origin:center; }
+  .project:hover .select-box, .project:hover .dim-label{ opacity:1; }
+
+  .project h3{ font-family:var(--display); font-size:22px; font-weight:600; margin-bottom:6px; }
+  .project p{ color:var(--ink-soft); font-size:14px; max-width:40ch; }
+  .tags{ display:flex; gap:6px; margin-top:14px; flex-wrap:wrap; }
+  .tag{
+    font-family:var(--mono); font-size:10px; text-transform:uppercase;
+    padding:4px 8px; border:1px solid var(--line); color:var(--ink-soft);
+  }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns:1fr; gap:48px; margin-top:40px; }
+  @media(min-width:800px){ .about-grid{ grid-template-columns:1fr 1fr; } }
+  .about-text p{ margin-bottom:16px; color:var(--ink-soft); font-size:16px; max-width:56ch; }
+  .process-list{ list-style:none; }
+  .process-list li{
+    display:flex; gap:16px; padding:18px 0; border-top:1px solid var(--line);
+  }
+  .process-list li:last-child{ border-bottom:1px solid var(--line); }
+  .process-num{ font-family:var(--mono); font-size:12px; color:var(--blue); min-width:24px; }
+  .process-body h4{ font-family:var(--display); font-size:16px; font-weight:600; margin-bottom:4px; }
+  .process-body p{ font-size:13px; color:var(--ink-soft); }
+
+  .skills{ margin-top:36px; display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-chip{
+    font-family:var(--mono); font-size:11px;
+    border:1px solid var(--ink); padding:6px 12px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .skill-chip::before{ content:'▢'; color:var(--blue); font-size:10px; }
+
+  /* CONTACT */
+  #contact{ text-align:left; }
+  .contact-inner{
+    border-top:1px solid var(--line);
+    padding-top:60px;
+    display:flex; flex-direction:column; gap:28px;
+  }
+  .contact-inner h2{
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(32px,5vw,52px); letter-spacing:-0.02em; max-width:14ch;
+  }
+  .contact-links{ display:flex; gap:24px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; }
+  .contact-links a{ text-decoration:underline; text-underline-offset:4px; }
+  .contact-links a:hover{ color:var(--blue); }
+
+  footer{
+    padding:24px 32px 40px;
+    font-family:var(--mono); font-size:11px; color:var(--ink-soft);
+    display:flex; justify-content:space-between; max-width:1200px; margin:0 auto;
+  }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LINH<span>.</span>TRẦN</div>
+  <div class="nav-links">
+    <a href="#work">Dự án</a>
+    <a href="#about">Giới thiệu</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+  <div class="coord" id="coord">X 000 · Y 000</div>
+</nav>
+
+<section id="hero">
+  <div class="frame-label hero-label">Frame / Hero — 1440 × 900</div>
+  <div class="hero-grid">
+    <div>
+      <h1>Thiết kế giao diện rõ ràng, có chủ đích, và dễ dùng.</h1>
+      <p class="hero-sub">Mình là Linh Trần — Product Designer tập trung vào UI/UX cho sản phẩm số. Mình biến ý tưởng phức tạp thành giao diện đơn giản, nhất quán và có hệ thống.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn primary">Xem dự án</a>
+        <a href="#contact" class="btn ghost">Liên hệ mình</a>
+      </div>
+    </div>
+    <div class="canvas-mock">
+      <div class="tick top">1200px</div>
+      <div class="tick side">800px</div>
+      <div class="mock-block">Selected Frame</div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:var(--ink)" data-hex="#14140F"></div>
+        <div class="swatch" style="background:var(--blue)" data-hex="#2F5EFF"></div>
+        <div class="swatch" style="background:var(--pink)" data-hex="#FF3D8A"></div>
+        <div class="swatch" style="background:var(--paper-2)" data-hex="#E4E2D9"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="frame-label">Frame / Dự án đã chọn</div>
+  <div class="work-grid">
+
+    <div class="project reveal">
+      <div class="project-thumb">
+        <svg class="art" viewBox="0 0 400 250" preserveAspectRatio="none">
+          <rect width="400" height="250" fill="#E4E2D9"/>
+          <circle cx="120" cy="90" r="70" fill="#2F5EFF" opacity="0.85"/>
+          <rect x="200" y="40" width="150" height="100" fill="#14140F" opacity="0.9"/>
+          <circle cx="300" cy="200" r="40" fill="#FF3D8A" opacity="0.9"/>
+        </svg>
+        <div class="select-box"></div>
+        <div class="dim-label w">W 640</div>
+        <div class="dim-label h">H 400</div>
+      </div>
+      <h3>Finly — Ứng dụng quản lý chi tiêu</h3>
+      <p>Thiết kế lại luồng thêm giao dịch và bảng điều khiển chi tiêu cho ứng dụng fintech.</p>
+      <div class="tags"><span class="tag">UI Design</span><span class="tag">Design System</span><span class="tag">Mobile</span></div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-thumb">
+        <svg class="art" viewBox="0 0 400 250" preserveAspectRatio="none">
+          <rect width="400" height="250" fill="#14140F"/>
+          <rect x="30" y="30" width="340" height="60" fill="#EEEDE7" opacity="0.9"/>
+          <rect x="30" y="110" width="160" height="110" fill="#FF3D8A" opacity="0.85"/>
+          <rect x="210" y="110" width="160" height="110" fill="#2F5EFF" opacity="0.85"/>
+        </svg>
+        <div class="select-box"></div>
+        <div class="dim-label w">W 640</div>
+        <div class="dim-label h">H 400</div>
+      </div>
+      <h3>Northlane — Hệ thống thiết kế</h3>
+      <p>Xây dựng thư viện component và token màu sắc dùng chung cho 4 sản phẩm nội bộ.</p>
+      <div class="tags"><span class="tag">Design System</span><span class="tag">Figma</span><span class="tag">Docs</span></div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-thumb">
+        <svg class="art" viewBox="0 0 400 250" preserveAspectRatio="none">
+          <rect width="400" height="250" fill="#E4E2D9"/>
+          <polygon points="0,250 150,60 300,250" fill="#14140F" opacity="0.9"/>
+          <circle cx="320" cy="70" r="30" fill="#FF3D8A"/>
+        </svg>
+        <div class="select-box"></div>
+        <div class="dim-label w">W 640</div>
+        <div class="dim-label h">H 400</div>
+      </div>
+      <h3>Trailhead — Web đặt tour du lịch</h3>
+      <p>Thiết kế trang đặt tour tối ưu chuyển đổi, tập trung vào tốc độ và sự rõ ràng thông tin.</p>
+      <div class="tags"><span class="tag">Web Design</span><span class="tag">UX Research</span></div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-thumb">
+        <svg class="art" viewBox="0 0 400 250" preserveAspectRatio="none">
+          <rect width="400" height="250" fill="#2F5EFF"/>
+          <rect x="60" y="60" width="280" height="130" fill="#EEEDE7" opacity="0.95"/>
+          <rect x="90" y="90" width="80" height="70" fill="#14140F"/>
+          <rect x="190" y="90" width="120" height="20" fill="#FF3D8A"/>
+        </svg>
+        <div class="select-box"></div>
+        <div class="dim-label w">W 640</div>
+        <div class="dim-label h">H 400</div>
+      </div>
+      <h3>Studio Kit — Bộ UI kit cho nhà sáng tạo</h3>
+      <p>Thiết kế bộ component bán thương mại cho các freelancer và studio nhỏ.</p>
+      <div class="tags"><span class="tag">UI Kit</span><span class="tag">Illustration</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="frame-label">Frame / Giới thiệu</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Mình làm việc trong lĩnh vực thiết kế sản phẩm hơn 5 năm, từng cộng tác với các đội ngũ startup và agency để biến ý tưởng sớm thành giao diện có thể dùng thật.</p>
+      <p>Mình tin vào thiết kế có hệ thống: mỗi màu, mỗi khoảng cách, mỗi kiểu chữ đều có lý do tồn tại — không phải chỉ để "đẹp mắt".</p>
+      <div class="skills">
+        <span class="skill-chip">Figma</span>
+        <span class="skill-chip">Design System</span>
+        <span class="skill-chip">UX Research</span>
+        <span class="skill-chip">Prototyping</span>
+        <span class="skill-chip">Design Ops</span>
+        <span class="skill-chip">HTML/CSS cơ bản</span>
+      </div>
+    </div>
+    <ul class="process-list reveal">
+      <li>
+        <span class="process-num">01</span>
+        <div class="process-body">
+          <h4>Khám phá</h4>
+          <p>Tìm hiểu người dùng, mục tiêu kinh doanh và ràng buộc kỹ thuật trước khi vẽ bất kỳ pixel nào.</p>
+        </div>
+      </li>
+      <li>
+        <span class="process-num">02</span>
+        <div class="process-body">
+          <h4>Thiết kế</h4>
+          <p>Lặp lại nhanh bằng wireframe, sau đó tinh chỉnh chi tiết thị giác và tương tác.</p>
+        </div>
+      </li>
+      <li>
+        <span class="process-num">03</span>
+        <div class="process-body">
+          <h4>Bàn giao</h4>
+          <p>Đóng gói file, tài liệu và spec rõ ràng để đội kỹ thuật dựng đúng như thiết kế.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner reveal">
+    <h2>Có dự án cần thiết kế? Nhắn cho mình nhé.</h2>
+    <div class="contact-links">
+      <a href="mailto:linh.tran@example.com">linh.tran@example.com</a>
+      <a href="#">Behance</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Linh Trần</span>
+  <span>Đặt tại Hồ Chí Minh City</span>
+</footer>
+
+<script>
+  // Cursor coordinate readout (design-tool style)
+  const coord = document.getElementById('coord');
+  if (coord && matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', (e) => {
+      const x = String(e.clientX).padStart(3,'0');
+      const y = String(e.clientY).padStart(3,'0');
+      coord.textContent = `X ${x} · Y ${y}`;
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
